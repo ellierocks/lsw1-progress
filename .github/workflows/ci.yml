@@ -19,6 +19,33 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '26'
-          cache: npm
-      - run: npm ci
-      - run: npm run check
+          package-manager-cache: false
+      # setup-node's own cache only restores for an unchanged lockfile, and most pull requests here
+      # change it. This one falls back to main's, so npm downloads just the packages that changed.
+      - id: npm-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-${{ runner.os }}-
+      - run: npm ci --prefer-offline --no-audit --no-fund
+      # The same scripts as `npm run check`. next build writes .next/types, which tsc reads, so tsc goes first.
+      - name: Typecheck, then lint, test and build together
+        run: |
+          npm run typecheck
+          pids=()
+          for script in lint test build; do
+            npm run "$script" > "$RUNNER_TEMP/$script.log" 2>&1 &
+            pids+=("$script:$!")
+          done
+          rc=0
+          for spec in "${pids[@]}"; do
+            wait "${spec#*:}" || { echo "::error::npm run ${spec%%:*} failed"; rc=1; }
+            cat "$RUNNER_TEMP/${spec%%:*}.log"
+          done
+          exit "$rc"
+      - if: github.ref == 'refs/heads/main' && steps.npm-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.npm
+          key: ${{ steps.npm-cache.outputs.cache-primary-key }}
