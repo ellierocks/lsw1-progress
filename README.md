@@ -24,7 +24,7 @@ The server fetches the dataset over HTTPS and validates schema version 1. It cac
 The default feed is:
 
 ```text
-https://raw.githubusercontent.com/ellierocks767/lsw1-decomp/progress-data/progress.json
+https://raw.githubusercontent.com/ellierocks/lsw1-decomp/progress-data/progress.json
 ```
 
 Override it with `PROGRESS_DATA_URL`. There is no database or GitHub token. The server handles upstream errors by returning the bundled snapshot with a visible warning. A page that has already received published data retains that data if a later refresh fails.

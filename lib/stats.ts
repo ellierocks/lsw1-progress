@@ -36,7 +36,7 @@ export function unlistedUnitsNote(listed: number, total: number) {
   if (omitted <= 0) return null;
   return `${format(omitted)} ${omitted === 1 ? 'unit is' : 'units are'} included in the build total and not listed in this report.`;
 }
-export const sourceHref = (unit: string, revision: string | null) => `https://github.com/ellierocks767/lsw1-decomp/tree/${revision || 'main'}/src/${unit.split('/').map(encodeURIComponent).join('/')}.c`;
+export const sourceHref = (unit: string, revision: string | null) => `https://github.com/ellierocks/lsw1-decomp/tree/${revision || 'main'}/src/${unit.split('/').map(encodeURIComponent).join('/')}.c`;
 export function categories(units: UnitSummary[]) {
   const groups = new Map<string, { total: number; matched: number; functions: number; done: number }>();
   for (const unit of units) {

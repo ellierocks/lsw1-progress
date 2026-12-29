@@ -12,7 +12,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="site-header">
           <Link className="brand" href="/">lsw1-decomp</Link>
           <Navigation />
-          <a className="repo-link" href="https://github.com/ellierocks767/lsw1-decomp">Source ↗</a>
+          <a className="repo-link" href="https://github.com/ellierocks/lsw1-decomp">Source ↗</a>
         </header>
         <main id="main-content" tabIndex={-1}>{children}</main>
       </body>
