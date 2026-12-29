@@ -22,7 +22,7 @@ test('revisions must be full lowercase SHA-1 hashes or null', () => {
 });
 
 test('build links must be GitHub Actions run URLs over HTTPS', () => {
-  assert.equal(ok(withLatest({ build_url: 'https://example.com/ellierocks767/x/actions/runs/1' })), false);
+  assert.equal(ok(withLatest({ build_url: 'https://example.com/ellierocks/x/actions/runs/1' })), false);
   assert.equal(ok(withLatest({ build_url: 'http://github.com/a/b/actions/runs/1' })), false);
   assert.equal(ok(withLatest({ build_url: 'https://github.com/a/b/actions/runs/1' })), true);
 });

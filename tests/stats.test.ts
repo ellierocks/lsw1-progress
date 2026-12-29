@@ -110,7 +110,7 @@ test('display helpers format counts, sizes, dates and links predictably', async 
   assert.equal(categoryName('sdk'), 'Dolphin SDK');
   assert.equal(categoryName('custom'), 'custom');
   const sha = 'a'.repeat(40);
-  assert.equal(sourceHref('auto/a b/test', sha), `https://github.com/ellierocks767/lsw1-decomp/tree/${sha}/src/auto/a%20b/test.c`);
+  assert.equal(sourceHref('auto/a b/test', sha), `https://github.com/ellierocks/lsw1-decomp/tree/${sha}/src/auto/a%20b/test.c`);
   // An unrecorded revision falls back to the branch rather than inventing a commit.
   assert.match(sourceHref('x', null), /\/tree\/main\/src\/x\.c$/);
 });

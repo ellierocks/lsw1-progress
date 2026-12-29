@@ -3,7 +3,7 @@ import { datasetSchema, type Feed } from './schema';
 
 const fallback = datasetSchema.parse(seed);
 export async function getProgress(): Promise<Feed> {
-  const url = process.env.PROGRESS_DATA_URL || 'https://raw.githubusercontent.com/ellierocks767/lsw1-decomp/progress-data/progress.json';
+  const url = process.env.PROGRESS_DATA_URL || 'https://raw.githubusercontent.com/ellierocks/lsw1-decomp/progress-data/progress.json';
   try {
     const parsed = new URL(url);
     if (parsed.protocol !== 'https:') throw new Error('Progress URL must use HTTPS');
